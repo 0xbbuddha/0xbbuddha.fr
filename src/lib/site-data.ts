@@ -26,6 +26,25 @@ export type ArticleEntry = {
   focus: string;
 };
 
+export type CveEntry = {
+  id: string;
+  title: string;
+  product: string;
+  productLogo: string;
+  productRepo: string;
+  productStars: number;
+  severity: "low" | "medium" | "high" | "critical";
+  cvss: number;
+  cvssVector: string;
+  cwe: string;
+  date: string;
+  affected: string;
+  description: string;
+  descriptionEn: string;
+  advisoryUrl: string;
+  references: Array<{ label: string; href: string }>;
+};
+
 export type WriteupType = "htb" | "ctf" | "prolab";
 export type HTBDifficulty = "Easy" | "Medium" | "Hard" | "Insane";
 export type MachineOS = "Linux" | "Windows";
@@ -309,6 +328,39 @@ export const skillCategories: SkillCategory[] = [
     summary:
       "Construire les briques soi-même quand il faut descendre d'un niveau pour comprendre ou adapter le workflow.",
     items: ["Python", "C", "Bash", "PowerShell", "Go", "CMake", "Git"],
+  },
+];
+
+export const cves: CveEntry[] = [
+  {
+    id: "CVE-2026-146587",
+    title: "Use-After-Free via Data API Cardinality Limit",
+    product: "Netdata",
+    productLogo: "/netdata-logo.svg",
+    productRepo: "https://github.com/netdata/netdata",
+    productStars: 81843,
+    severity: "medium",
+    cvss: 6.9,
+    cvssVector: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:L/SC:N/SI:N/SA:N",
+    cwe: "CWE-416 Use After Free",
+    date: "2026-12-07",
+    affected: "netdata <= 2.13.0",
+    description:
+      "Use-after-free non authentifié dans le formatage des résultats de requêtes de l'agent Netdata. Une requête crafted sur /api/v2/data ou /api/v3/data avec un cardinality_limit bas et options=details permet de lire de la mémoire heap libérée ou de crash un agent durci.",
+    descriptionEn:
+      "Unauthenticated use-after-free in Netdata Agent query result formatting. A crafted /api/v2/data or /api/v3/data request with a low cardinality_limit and options=details can leak freed heap contents or crash hardened agents.",
+    advisoryUrl:
+      "https://www.vulncheck.com/advisories/netdata-through-2.13.0-use-after-free-via-data-api-cardinality-limit",
+    references: [
+      {
+        label: "Fix PR #24897",
+        href: "https://github.com/netdata/netdata/pull/24897",
+      },
+      {
+        label: "Commit 4c26962",
+        href: "https://github.com/netdata/netdata/commit/4c269621f489d6ab398988c4f73efb856ac3e473",
+      },
+    ],
   },
 ];
 
@@ -929,12 +981,14 @@ const staticRailContexts: Record<string, RailContext> = {
       { href: "#projects", label: "Projects" },
       { href: "#skills", label: "Skills" },
       { href: "#certifications", label: "Certifications" },
+      { href: "#cves", label: "CVEs" },
       { href: "#contributions", label: "Contributions" },
     ],
     facts: [],
     related: [
       { href: "/writeups/htb", label: "HackTheBox", meta: `${htbWriteups.length} machines` },
       { href: "/blog", label: "Blog", meta: `${articles.length} articles` },
+      { href: "/#cves", label: "CVEs", meta: `${cves.length} advisory` },
     ],
   },
   "/red-team": {
