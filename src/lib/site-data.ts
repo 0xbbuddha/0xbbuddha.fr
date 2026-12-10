@@ -333,6 +333,36 @@ export const skillCategories: SkillCategory[] = [
 
 export const cves: CveEntry[] = [
   {
+    id: "CVE-2026-149763",
+    title: "NULL Pointer Dereference in sudo_logsrvd via RestartMessage",
+    product: "Sudo",
+    productLogo: "/sudo-logo.png",
+    productRepo: "https://github.com/sudo-project/sudo",
+    productStars: 1759,
+    severity: "high",
+    cvss: 8.7,
+    cvssVector: "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+    cwe: "CWE-476 NULL Pointer Dereference",
+    date: "2026-12-10",
+    affected: "Sudo >= 1.9.8, <= 1.9.17p2",
+    description:
+      "Déréférencement de pointeur NULL non authentifié dans sudo_logsrvd. Un attaquant distant peut obtenir un log_id, se reconnecter avec un RestartMessage puis un ExitMessage pour déclencher do_syslog_sudo(), crasher le serveur de logs, dropper les sessions et bloquer les clients sudo.",
+    descriptionEn:
+      "Unauthenticated NULL pointer dereference in sudo_logsrvd. A remote attacker can obtain a log_id, reconnect with a RestartMessage then an ExitMessage to trigger do_syslog_sudo(), crash the log server, drop sessions and block sudo clients.",
+    advisoryUrl:
+      "https://www.vulncheck.com/advisories/sudo-1.9.8-through-1.9-17p2-null-pointer-dereference-in-sudo-logsrvd-via-restartmessage",
+    references: [
+      {
+        label: "Commit 63745aa",
+        href: "https://github.com/sudo-project/sudo/commit/63745aa5fbdaf808525c088ec314e5075508c1f3",
+      },
+      {
+        label: "Commit 8ca2fba",
+        href: "https://github.com/sudo-project/sudo/commit/8ca2fba5d7a6db539987452c6c8a0bca13b182db",
+      },
+    ],
+  },
+  {
     id: "CVE-2026-146587",
     title: "Use-After-Free via Data API Cardinality Limit",
     product: "Netdata",
@@ -988,7 +1018,7 @@ const staticRailContexts: Record<string, RailContext> = {
     related: [
       { href: "/writeups/htb", label: "HackTheBox", meta: `${htbWriteups.length} machines` },
       { href: "/blog", label: "Blog", meta: `${articles.length} articles` },
-      { href: "/#cves", label: "CVEs", meta: `${cves.length} advisory` },
+      { href: "/#cves", label: "CVEs", meta: `${cves.length} advisories` },
     ],
   },
   "/red-team": {
