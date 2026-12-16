@@ -396,6 +396,16 @@ export const cves: CveEntry[] = [
 
 export const articles: ArticleEntry[] = [
   {
+    slug: "sudo-logsrvd-cve-2026-149763",
+    title: "CVE-2026-149763: when sudo_logsrvd loses its memory",
+    category: "Vulnerability Research",
+    tags: ["sudo", "sudo_logsrvd", "C", "CVE", "DoS"],
+    date: "2026-12-14",
+    excerpt:
+      "A session restart that leaves an empty record, a new_logline() that returns true without writing anything, and sudo's audit server goes down in two connections, no authentication needed. From the code to the fix.",
+    focus: "Network DoS",
+  },
+  {
     slug: "marshall-ble-re",
     title: "Reverse engineering du protocole BLE Marshall",
     category: "Reverse Engineering",
