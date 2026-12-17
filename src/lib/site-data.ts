@@ -333,6 +333,32 @@ export const skillCategories: SkillCategory[] = [
 
 export const cves: CveEntry[] = [
   {
+    id: "CVE-2026-155025",
+    title: "Double Free via DSO-Based Intercept Cleanup",
+    product: "Sudo",
+    productLogo: "/sudo-logo.png",
+    productRepo: "https://github.com/sudo-project/sudo",
+    productStars: 1759,
+    severity: "high",
+    cvss: 7.3,
+    cvssVector: "CVSS:4.0/AV:L/AC:H/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+    cwe: "CWE-415 Double Free",
+    date: "2026-12-17",
+    affected: "sudo >= 1.9.9, <= 1.9.17p2",
+    description:
+      "Double free dans l'implémentation DSO d'intercept (exec_intercept.c). Un utilisateur local sous politique intercept ou log_subcmds peut sauter l'échange InterceptHello pour déclencher un use-after-free puis un double free, corrompre le heap et crasher sudo.",
+    descriptionEn:
+      "Double free in the DSO-based command intercept implementation (exec_intercept.c). Local users under intercept or log_subcmds policies can skip the InterceptHello exchange to trigger use-after-free and double free, corrupting heap memory and crashing sudo.",
+    advisoryUrl:
+      "https://www.vulncheck.com/advisories/sudo-1.9.9-through-1.9-17p2-double-free-via-dso-based-intercept-cleanup",
+    references: [
+      {
+        label: "Commit 508b567",
+        href: "https://github.com/sudo-project/sudo/commit/508b5673d73d3caece10ccc3ab46297e34337763",
+      },
+    ],
+  },
+  {
     id: "CVE-2026-149763",
     title: "NULL Pointer Dereference in sudo_logsrvd via RestartMessage",
     product: "Sudo",
@@ -395,6 +421,16 @@ export const cves: CveEntry[] = [
 ];
 
 export const articles: ArticleEntry[] = [
+  {
+    slug: "sudo-intercept-double-free",
+    title: "CVE-2026-155025: freed twice in sudo's intercept mode",
+    category: "Vulnerability Research",
+    tags: ["sudo", "intercept", "C", "CVE", "double free"],
+    date: "2026-12-16",
+    excerpt:
+      "Two pointers to one closure, a command that hangs up too early, and sudo's root front end reads freed memory and frees it a second time. How a 2023 memory-leak fix turned into a use-after-free.",
+    focus: "Memory safety",
+  },
   {
     slug: "sudo-logsrvd-cve-2026-149763",
     title: "CVE-2026-149763: when sudo_logsrvd loses its memory",
