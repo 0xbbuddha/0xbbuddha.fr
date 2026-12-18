@@ -333,6 +333,36 @@ export const skillCategories: SkillCategory[] = [
 
 export const cves: CveEntry[] = [
   {
+    id: "CVE-2026-155918",
+    title: "Privilege Escalation via SSSD Defaults Query Failure",
+    product: "Sudo",
+    productLogo: "/sudo-logo.png",
+    productRepo: "https://github.com/sudo-project/sudo",
+    productStars: 1759,
+    severity: "high",
+    cvss: 7.3,
+    cvssVector: "CVSS:4.0/AV:L/AC:H/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+    cwe: "CWE-636 Not Failing Securely ('Failing Open')",
+    date: "2026-12-18",
+    affected: "sudo >= 1.8.6, <= 1.9.17p2",
+    description:
+      "Contournement des Defaults locaux : sudo_sss_getdefs() traite une requête SSSD cn=defaults en échec comme non fatale. Un utilisateur avec une règle sudo SSSD peut geler son process sudo via le freezer cgroup v2 jusqu'à ce que sssd_sudo droppe la connexion, perdre runas_default et exécuter des commandes en root.",
+    descriptionEn:
+      "Local Defaults bypass: sudo_sss_getdefs() treats a failed SSSD cn=defaults query as non-fatal. A user with an SSSD sudo rule can freeze their sudo process via the cgroup v2 freezer until sssd_sudo drops the connection, losing runas_default and running commands as root.",
+    advisoryUrl:
+      "https://www.vulncheck.com/advisories/sudo-1.8.6-through-1.9-17p2-privilege-escalation-via-sssd-defaults-query-failure",
+    references: [
+      {
+        label: "Commit 202323b",
+        href: "https://github.com/sudo-project/sudo/commit/202323bcec3d0b150a24e0f50873ffc98e55ee74",
+      },
+      {
+        label: "Commit f18a2a7",
+        href: "https://github.com/sudo-project/sudo/commit/f18a2a7479d03cb101b9850ac7cec35c42ac3a3b",
+      },
+    ],
+  },
+  {
     id: "CVE-2026-155025",
     title: "Double Free via DSO-Based Intercept Cleanup",
     product: "Sudo",
@@ -421,6 +451,16 @@ export const cves: CveEntry[] = [
 ];
 
 export const articles: ArticleEntry[] = [
+  {
+    slug: "sudo-sssd-cve-2026-155918",
+    title: "CVE-2026-155918: freeze sudo, lose the rules",
+    category: "Vulnerability Research",
+    tags: ["sudo", "SSSD", "LDAP", "cgroups", "LPE"],
+    date: "2026-12-18",
+    excerpt:
+      "sudo fetches the site's Defaults and your rules from SSSD in two requests, and quietly ignored a failed first one. Freeze your own sudo with the cgroup freezer for 90 seconds and a rule meant to run as bob runs as root.",
+    focus: "Local privilege escalation",
+  },
   {
     slug: "sudo-intercept-double-free",
     title: "CVE-2026-155025: freed twice in sudo's intercept mode",
