@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AlertTriangle, Lock, X, Shield, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/components/LanguageProvider";
 
 interface SpoilerWrapperProps {
   children: React.ReactNode;
@@ -83,6 +84,8 @@ export function SpoilerWrapper({
   unlockCode,
   unlockCodeHash,
 }: SpoilerWrapperProps) {
+  const { lang } = useLanguage();
+  const fr = lang === "fr";
   const [code, setCode] = useState("");
   const [error, setError] = useState(false);
   const [revealed, setRevealed] = useState(false);
@@ -126,13 +129,13 @@ export function SpoilerWrapper({
         <div className="space-y-3">
           <h3 className="font-mono text-xl font-semibold text-primary flex items-center justify-center gap-2">
             <Lock className="size-5" />
-            Writeup Protégé
+            {fr ? "Writeup protégé" : "Protected writeup"}
           </h3>
           <p className="text-sm text-muted-foreground">
-            Cette machine <strong>{machineName}</strong> n&apos;est pas encore retirée de HackTheBox.
+            {fr ? <>Cette machine <strong>{machineName}</strong> n&apos;est pas encore retirée de HackTheBox.</> : <>The <strong>{machineName}</strong> machine hasn&apos;t been retired from HackTheBox yet.</>}
           </p>
           <p className="text-xs text-muted-foreground">
-            Le writeup est masqué pour respecter les règles HTB. Pour le déverrouiller, il faut connaître le code secret.
+            {fr ? "Le writeup est masqué pour respecter les règles HTB. Pour le déverrouiller, il faut connaître le code secret." : "The writeup is hidden to follow HTB's rules. To unlock it, you need the secret code."}
           </p>
         </div>
         <div className="space-y-3">
@@ -150,7 +153,7 @@ export function SpoilerWrapper({
                   handleUnlock();
                 }
               }}
-              placeholder="Code secret..."
+              placeholder={fr ? "Code secret..." : "Secret code..."}
               className={`w-full pl-10 pr-10 py-2 rounded-md border bg-background font-mono text-sm ${
                 error
                   ? "border-destructive focus:border-destructive focus:ring-destructive"
@@ -164,7 +167,7 @@ export function SpoilerWrapper({
                   setError(false);
                 }}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                aria-label="Effacer"
+                aria-label={fr ? "Effacer" : "Clear"}
               >
                 <X className="size-4" />
               </button>
@@ -173,7 +176,7 @@ export function SpoilerWrapper({
           {error && (
             <p className="text-xs text-destructive font-mono flex items-center justify-center gap-1">
               <X className="size-3.5" />
-              Code incorrect. Réessayer.
+              {fr ? "Code incorrect. Réessayer." : "Wrong code. Try again."}
             </p>
           )}
           <Button
@@ -183,13 +186,13 @@ export function SpoilerWrapper({
             className="gap-2 font-mono w-full"
           >
             <Lock className="size-4" />
-            {checking ? "Vérification..." : "Déverrouiller"}
+            {checking ? (fr ? "Vérification..." : "Checking...") : fr ? "Déverrouiller" : "Unlock"}
           </Button>
         </div>
         <div className="flex items-start gap-2 text-xs text-muted-foreground bg-muted/50 rounded-md p-3 border border-border">
           <Info className="size-4 shrink-0 mt-0.5" />
           <p>
-            <span className="font-semibold">Indice :</span> Le code secret correspond au flag root.txt de cette machine. Si tu as déjà résolu la machine, tu connais ce code.
+            {fr ? <><span className="font-semibold">Indice :</span> Le code secret correspond au flag root.txt de cette machine. Si tu as déjà résolu la machine, tu connais ce code.</> : <><span className="font-semibold">Hint:</span> the secret code is this machine&apos;s root.txt flag. If you&apos;ve already solved the machine, you know it.</>}
           </p>
         </div>
       </div>

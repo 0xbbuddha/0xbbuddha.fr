@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArrowRight, Search } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
+import { tx } from "@/lib/site-data-en";
 import { searchEntries } from "@/lib/search-data";
 
 function norm(v: string) {
@@ -66,12 +67,12 @@ export default function SearchPage() {
           <Link key={entry.id} href={entry.href} className="group flex items-start gap-4 py-4">
             <div className="min-w-0 flex-1">
               <div className="mb-1.5 flex items-center gap-2">
-                <span className="font-mono text-xs text-primary">{entry.title}</span>
+                <span className="font-mono text-xs text-primary">{tx(entry.title, lang)}</span>
                 <span className="rounded border border-border px-1.5 py-0.5 font-mono text-[10px] uppercase text-muted-foreground/70">
                   {entry.type}
                 </span>
               </div>
-              <p className="mb-1 text-xs leading-6 text-muted-foreground">{entry.summary}</p>
+              <p className="mb-1 text-xs leading-6 text-muted-foreground">{tx(entry.summary, lang)}</p>
               {entry.command && (
                 <pre className="overflow-x-auto rounded-sm bg-muted/30 p-2 text-[11px] text-foreground">
                   <code>{entry.command}</code>

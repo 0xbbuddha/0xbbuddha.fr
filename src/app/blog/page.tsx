@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { articles, lornaUrl } from "@/lib/site-data";
+import { tx } from "@/lib/site-data-en";
 import { useLanguage } from "@/components/LanguageProvider";
 
 export default function BlogPage() {
@@ -45,17 +46,17 @@ export default function BlogPage() {
           >
             <div className="min-w-0 flex-1">
               <div className="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
-                <span className="font-mono text-primary">{article.category}</span>
+                <span className="font-mono text-primary">{tx(article.category, lang)}</span>
                 <span>·</span>
-                <span>{article.focus}</span>
+                <span>{tx(article.focus, lang)}</span>
                 <span>·</span>
                 <span>{article.date}</span>
               </div>
               <h2 className="text-sm font-semibold text-foreground transition-colors group-hover:text-primary">
-                {article.title}
+                {tx(article.title, lang)}
               </h2>
               <p className="mt-1.5 text-xs leading-6 text-muted-foreground">
-                {article.excerpt}
+                {tx(article.excerpt, lang)}
               </p>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {article.tags.map((tag) => (

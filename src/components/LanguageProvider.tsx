@@ -20,10 +20,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const stored = localStorage.getItem("lang") as Lang | null;
-    if (stored === "fr" || stored === "en") {
-      setLangState(stored);
-      document.documentElement.lang = stored;
-    }
+    // no saved choice: follow the browser, French only for French speakers
+    const next = stored === "fr" || stored === "en" ? stored : navigator.language.toLowerCase().startsWith("fr") ? "fr" : "en";
+    if (next !== "fr") setLangState(next);
+    document.documentElement.lang = next;
   }, []);
 
   function setLang(next: Lang) {

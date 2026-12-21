@@ -91,6 +91,7 @@ import { cn } from "@/lib/utils";
 import { getRailContext, navigationGroups, siteProfile, socialLinks } from "@/lib/site-data";
 import type { NavigationItem } from "@/lib/site-data";
 import { useLanguage } from "@/components/LanguageProvider";
+import { tx } from "@/lib/site-data-en";
 import type { Tr } from "@/lib/i18n";
 
 function AphroditeIcon({ className }: { className?: string }) {
@@ -322,6 +323,7 @@ function NavTreeItem({
   onNavigate?: () => void;
   t: Tr;
 }) {
+  const { lang } = useLanguage();
   const hasChildren = !!(item.children?.length);
   const isActive = !!(item.href && isActivePath(pathname, item.href));
   const isAncestor = hasChildren && hasActiveDescendant(item, pathname);
@@ -332,7 +334,7 @@ function NavTreeItem({
   }, [isActive, isAncestor]);
 
   const Icon = iconForHref(item.href ?? "");
-  const displayLabel = depth === 0 ? navLabel(item.href ?? "", item.label, t) : item.label;
+  const displayLabel = depth === 0 ? navLabel(item.href ?? "", item.label, t) : tx(item.label, lang);
   const pad = DEPTH_PAD[Math.min(depth, 3)];
 
   const rowClass = cn(
@@ -500,7 +502,7 @@ function NavigationContent({
 }
 
 function RightRail({ pathname }: { pathname: string }) {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const rail = getRailContext(pathname);
 
   if (!rail.anchors.length && !rail.related.length) return null;
@@ -520,7 +522,7 @@ function RightRail({ pathname }: { pathname: string }) {
                 className="flex items-center gap-1.5 py-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
               >
                 <ChevronRight className="size-3 shrink-0 text-muted-foreground/40" />
-                {item.label}
+                {tx(item.label, lang)}
               </Link>
             ))}
           </div>
@@ -539,8 +541,8 @@ function RightRail({ pathname }: { pathname: string }) {
                 href={item.href}
                 className="block py-1 text-muted-foreground transition-colors hover:text-foreground"
               >
-                <span className="block truncate text-xs">{item.label}</span>
-                <span className="text-[11px] text-muted-foreground/50">{item.meta}</span>
+                <span className="block truncate text-xs">{tx(item.label, lang)}</span>
+                <span className="text-[11px] text-muted-foreground/50">{tx(item.meta, lang)}</span>
               </Link>
             ))}
           </div>

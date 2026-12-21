@@ -3,13 +3,13 @@ import Image from "next/image";
 import { ChevronRight } from "lucide-react";
 
 export type BreadcrumbItem = {
-  label: string;
+  label: React.ReactNode;
   href?: string;
 };
 
 export type PageStat = {
-  label: string;
-  value: string;
+  label: React.ReactNode;
+  value: React.ReactNode;
 };
 
 export type PageLogo = {
@@ -19,9 +19,9 @@ export type PageLogo = {
 
 interface PageHeaderProps {
   id?: string;
-  eyebrow?: string;
-  title: string;
-  description: string;
+  eyebrow?: React.ReactNode;
+  title: React.ReactNode;
+  description: React.ReactNode;
   breadcrumbs?: BreadcrumbItem[];
   stats?: PageStat[];
   actions?: React.ReactNode;
@@ -48,7 +48,7 @@ export function PageHeader({
       {breadcrumbs && breadcrumbs.length > 0 && (
         <nav className="mb-3 flex flex-wrap items-center gap-1 text-xs text-muted-foreground">
           {breadcrumbs.map((crumb, index) => (
-            <span key={`${crumb.label}-${index}`} className="flex items-center gap-1">
+            <span key={index} className="flex items-center gap-1">
               {crumb.href ? (
                 <Link
                   href={crumb.href}
@@ -83,8 +83,8 @@ export function PageHeader({
 
           {stats && stats.length > 0 && (
             <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
-              {stats.map((stat) => (
-                <div key={stat.label} className="text-xs text-muted-foreground">
+              {stats.map((stat, index) => (
+                <div key={index} className="text-xs text-muted-foreground">
                   <span className="text-muted-foreground/60">{stat.label}: </span>
                   <span>{stat.value}</span>
                 </div>

@@ -332,7 +332,7 @@ export const skillCategories: SkillCategory[] = [
 ];
 
 // Research write-ups and CVE pages live on Lorna Research; this site links there instead of copying them.
-export const lornaUrl = "https://lornaresearch.github.io";
+export const lornaUrl = "https://lornaresearch.0xbbuddha.fr";
 export const lornaCveUrl = (id: string, lang: string) =>
   `${lornaUrl}${lang === "fr" ? "/fr" : ""}/publications/${id.toLowerCase()}/`;
 

@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ctfWriteups } from "@/lib/site-data";
+import { tx } from "@/lib/site-data-en";
 import { useLanguage } from "@/components/LanguageProvider";
 
 export default function CTFPage() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   const events = Array.from(new Set(ctfWriteups.map((w) => w.ctfEvent ?? w.platform)));
 
@@ -56,15 +57,15 @@ export default function CTFPage() {
                       <div className="mb-1 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
                         <span className="font-mono text-primary">{event}</span>
                         <span>·</span>
-                        <span>{entry.focus}</span>
+                        <span>{tx(entry.focus, lang)}</span>
                         <span>·</span>
                         <span>{entry.date}</span>
                       </div>
                       <p className="text-sm font-semibold text-foreground transition-colors group-hover:text-primary">
-                        {entry.title}
+                        {tx(entry.title, lang)}
                       </p>
                       <p className="mt-1 text-xs leading-6 text-muted-foreground">
-                        {entry.excerpt}
+                        {tx(entry.excerpt, lang)}
                       </p>
                     </div>
                     <ArrowRight className="mt-0.5 size-3.5 shrink-0 text-muted-foreground/30 transition-colors group-hover:text-primary" />

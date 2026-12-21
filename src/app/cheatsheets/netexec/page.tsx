@@ -8,6 +8,10 @@ export default function NetexecPage() {
   const translateWhy = (text: string) => {
     if (lang === "fr") return text;
     const exact: Record<string, string> = {
+      "Affiche les sessions SMB actives sur la cible (le flag --sessions a ete renomme --smb-sessions).":
+        "Shows the active SMB sessions on the target (the --sessions flag was renamed --smb-sessions).",
+      "Lit les mots de passe LAPS v1/v2 via le module laps (le flag --laps n'existe plus qu'en SMB). Cibler une machine : -o COMPUTER=WIN-*.":
+        "Reads LAPS v1/v2 passwords with the laps module (the --laps flag only exists for SMB now). Target one machine: -o COMPUTER=WIN-*.",
       "Installe NetExec proprement via pipx depuis le depot officiel.":
         "Installs NetExec cleanly via pipx from the official repository.",
       "Verifie que le binaire est accessible et affiche la version installee.":

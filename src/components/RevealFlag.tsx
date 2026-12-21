@@ -2,16 +2,18 @@
 
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
+import { useLanguage } from "@/components/LanguageProvider";
 
 interface RevealFlagBlockProps {
-  title?: string;
+  title?: React.ReactNode;
   result?: boolean;
   children: string;
 }
 
 export function RevealFlagBlock({ title, result, children }: RevealFlagBlockProps) {
   const [revealed, setRevealed] = useState(false);
-  const label = result ? "Résultat" : title;
+  const fr = useLanguage().lang === "fr";
+  const label = result ? (fr ? "Résultat" : "Output") : title;
 
   return (
     <div className="my-4">
@@ -33,7 +35,7 @@ export function RevealFlagBlock({ title, result, children }: RevealFlagBlockProp
             setRevealed((v) => !v);
           }
         }}
-        aria-label={revealed ? "Masquer le flag" : "Afficher le flag"}
+        aria-label={revealed ? (fr ? "Masquer le flag" : "Hide the flag") : fr ? "Afficher le flag" : "Show the flag"}
       >
         <code className="whitespace-pre block">
           {revealed ? (
@@ -41,7 +43,7 @@ export function RevealFlagBlock({ title, result, children }: RevealFlagBlockProp
               {children}
               <span className="mt-2 block text-xs opacity-70 flex items-center gap-1">
                 <EyeOff className="size-3.5" />
-                Cliquer pour masquer
+                {fr ? "Cliquer pour masquer" : "Click to hide"}
               </span>
             </>
           ) : (
@@ -49,7 +51,7 @@ export function RevealFlagBlock({ title, result, children }: RevealFlagBlockProp
               <span className="tracking-widest">••••••••••••••••••••••••••••••••</span>
               <span className="text-xs opacity-70 flex items-center gap-1">
                 <Eye className="size-3.5" />
-                Cliquer pour afficher
+                {fr ? "Cliquer pour afficher" : "Click to show"}
               </span>
             </span>
           )}
