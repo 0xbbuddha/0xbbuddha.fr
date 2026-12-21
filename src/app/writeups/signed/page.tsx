@@ -48,6 +48,7 @@ export default function WriteupSignedPage() {
           { label: "Difficulty", value: "Medium" },
           { label: "Date", value: "2026-02-18" },
         ]}
+        logo={{ src: "/htb-signed.png", alt: "Signed HTB machine avatar" }}
       />
 
       <article className="mt-8 space-y-10">

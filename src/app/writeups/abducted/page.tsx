@@ -51,6 +51,7 @@ export default function WriteupAbductedPage() {
           { label: "Date", value: "2026-06-22" },
           { label: "Focus", value: "CVE-2026-4480 / rclone / wide links / polkit" },
         ]}
+        logo={{ src: "/htb-abducted.png", alt: "Abducted HTB machine avatar" }}
       />
 
       <article className="mt-8 space-y-10">

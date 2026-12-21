@@ -535,6 +535,19 @@ export const articles: ArticleEntry[] = [
 
 export const writeups: WriteupEntry[] = [
   {
+    slug: "failstation",
+    title: "FailStation",
+    type: "htb",
+    platform: "HackTheBox",
+    difficulty: "Medium",
+    os: "Linux",
+    date: "2026-12-21",
+    excerpt:
+      "Unsandboxed Lua 5.4 in the FSSV save handler on fsn.failstation.htb gives RCE as www-data (io.popen + error() as the read channel). From there a Jinja2 SSTI in the internal fs-leaderboard (player_name field) lands fs-leaderboard, which is in the fs-svcs group. The two services run with systemd PrivateTmp, so the firmware bundle is delivered over loopback into updates/incoming, where a root incron fires fw-verify. Its manifest signature is SHA512(key||manifest) instead of HMAC, so a SHA-512 length extension (98-byte stripped manifest, 16-byte key) forges a post_install that runs as root.",
+    focus: "Lua RCE / Jinja2 SSTI / SHA-512 length extension",
+    spoiler: true,
+  },
+  {
     slug: "layover",
     title: "Layover",
     type: "htb",

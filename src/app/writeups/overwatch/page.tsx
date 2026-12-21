@@ -47,6 +47,7 @@ export default function WriteupOverwatchPage() {
           { label: "Difficulty", value: "Medium" },
           { label: "Date", value: "2026-02-17" },
         ]}
+        logo={{ src: "/htb-overwatch.png", alt: "Overwatch HTB machine avatar" }}
       />
 
       <article className="mt-8 space-y-10">

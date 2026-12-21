@@ -60,6 +60,7 @@ export default function WriteupPingPongPage() {
           { label: "Date", value: "2026-06-23" },
           { label: "Domains", value: "PING.HTB / PONG.HTB" },
         ]}
+        logo={{ src: "/htb-pingpong.png", alt: "PingPong HTB machine avatar" }}
       />
 
       <SpoilerWrapper

@@ -50,6 +50,7 @@ export default function WriteupPiratePage() {
           { label: "OS", value: "Windows" },
           { label: "Date", value: "2026-05-10" },
         ]}
+        logo={{ src: "/htb-pirate.png", alt: "Pirate HTB machine avatar" }}
       />
 
       <SpoilerWrapper

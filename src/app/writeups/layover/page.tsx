@@ -50,6 +50,7 @@ export default function WriteupLayoverPage() {
           { label: "OS", value: "Linux" },
           { label: "Date", value: "2026-10-06" },
         ]}
+        logo={{ src: "/htb-layover.png", alt: "Layover HTB machine avatar" }}
       />
 
       <SpoilerWrapper

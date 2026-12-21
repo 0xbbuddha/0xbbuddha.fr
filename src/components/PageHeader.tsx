@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ChevronRight } from "lucide-react";
 
 export type BreadcrumbItem = {
@@ -11,6 +12,11 @@ export type PageStat = {
   value: string;
 };
 
+export type PageLogo = {
+  src: string;
+  alt: string;
+};
+
 interface PageHeaderProps {
   id?: string;
   eyebrow?: string;
@@ -19,6 +25,7 @@ interface PageHeaderProps {
   breadcrumbs?: BreadcrumbItem[];
   stats?: PageStat[];
   actions?: React.ReactNode;
+  logo?: PageLogo;
   className?: string;
 }
 
@@ -30,6 +37,7 @@ export function PageHeader({
   breadcrumbs,
   stats,
   actions,
+  logo,
   className,
 }: PageHeaderProps) {
   return (
@@ -59,30 +67,45 @@ export function PageHeader({
         </nav>
       )}
 
-      {eyebrow && (
-        <p className="mb-2 text-[11px] font-mono tracking-wide text-primary">
-          {eyebrow}
-        </p>
-      )}
+      <div className="flex items-start justify-between gap-6">
+        <div className="min-w-0 flex-1">
+          {eyebrow && (
+            <p className="mb-2 text-[11px] font-mono tracking-wide text-primary">
+              {eyebrow}
+            </p>
+          )}
 
-      <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-        {title}
-      </h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            {title}
+          </h1>
 
-      <p className="mt-3 text-sm leading-7 text-muted-foreground">{description}</p>
+          <p className="mt-3 text-sm leading-7 text-muted-foreground">{description}</p>
 
-      {stats && stats.length > 0 && (
-        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
-          {stats.map((stat) => (
-            <div key={stat.label} className="text-xs text-muted-foreground">
-              <span className="text-muted-foreground/60">{stat.label}: </span>
-              <span>{stat.value}</span>
+          {stats && stats.length > 0 && (
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
+              {stats.map((stat) => (
+                <div key={stat.label} className="text-xs text-muted-foreground">
+                  <span className="text-muted-foreground/60">{stat.label}: </span>
+                  <span>{stat.value}</span>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-      )}
+          )}
 
-      {actions && <div className="mt-5 flex flex-wrap gap-3">{actions}</div>}
+          {actions && <div className="mt-5 flex flex-wrap gap-3">{actions}</div>}
+        </div>
+
+        {logo && (
+          <Image
+            src={logo.src}
+            alt={logo.alt}
+            width={104}
+            height={104}
+            className="hidden size-[104px] shrink-0 rounded-xl border border-border object-cover sm:block"
+            priority
+          />
+        )}
+      </div>
     </header>
   );
 }

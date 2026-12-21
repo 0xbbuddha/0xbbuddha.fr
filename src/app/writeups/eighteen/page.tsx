@@ -47,6 +47,7 @@ export default function WriteupEighteenPage() {
           { label: "Difficulty", value: "Easy" },
           { label: "Date", value: "2025-12-16" },
         ]}
+        logo={{ src: "/htb-eighteen.png", alt: "Eighteen HTB machine avatar" }}
       />
 
       <article className="mt-8 space-y-10">
