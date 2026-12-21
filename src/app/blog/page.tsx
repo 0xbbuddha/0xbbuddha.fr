@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { articles } from "@/lib/site-data";
+import { articles, lornaUrl } from "@/lib/site-data";
 import { useLanguage } from "@/components/LanguageProvider";
 
 export default function BlogPage() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-10 lg:px-10">
@@ -27,6 +27,13 @@ export default function BlogPage() {
           <span>·</span>
           <span>C2 · AD · Tooling</span>
         </div>
+        <p className="mt-5 rounded border border-primary/30 px-4 py-3 text-sm leading-6 text-muted-foreground">
+          {t.blog.lornaBefore}
+          <a href={lang === "fr" ? `${lornaUrl}/fr/` : `${lornaUrl}/`} className="text-primary underline underline-offset-2">
+            Lorna Research
+          </a>
+          {t.blog.lornaAfter}
+        </p>
       </header>
 
       <div className="divide-y divide-border">

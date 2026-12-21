@@ -2,14 +2,9 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, ChevronDown, Github, Linkedin, Star } from "lucide-react";
-import { cves, projects, siteProfile, socialLinks } from "@/lib/site-data";
+import { ArrowUpRight, ChevronDown, Github, Linkedin } from "lucide-react";
+import { cves, lornaCveUrl, lornaUrl, projects, siteProfile, socialLinks } from "@/lib/site-data";
 import { useLanguage } from "@/components/LanguageProvider";
-
-function formatStars(n: number): string {
-  if (n >= 1000) return `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k`;
-  return String(n);
-}
 
 const SEVERITY_COLOR: Record<string, string> = {
   low: "text-emerald-400 border-emerald-400/30 bg-emerald-400/5",
@@ -320,7 +315,6 @@ export default function HomePage() {
 
   const [openYear, setOpenYear] = useState<string | null>(null);
   const [openJob, setOpenJob] = useState<string | null>(null);
-  const [openCve, setOpenCve] = useState<string | null>(null);
 
   const whoami = [
     { key: "handle",    value: siteProfile.handle,        accent: true },
@@ -669,112 +663,33 @@ export default function HomePage() {
         <TerminalBlock id="cves" title="cat /etc/cves.conf">
           <p className="mb-4 text-primary">$ cat /etc/cves.conf</p>
           <div className="space-y-1">
-            {cves.map((cve) => {
-              const isOpen = openCve === cve.id;
-              return (
-                <div key={cve.id}>
-                  <button
-                    onClick={() => setOpenCve(isOpen ? null : cve.id)}
-                    className="flex w-full items-start gap-2 py-1 text-left text-primary/80 transition-colors hover:text-primary"
+            {cves.map((cve) => (
+              <a
+                key={cve.id}
+                href={lornaCveUrl(cve.id, lang)}
+                className="flex w-full items-start gap-2 py-1 text-left text-primary/80 transition-colors hover:text-primary"
+              >
+                <ArrowUpRight className="mt-0.5 size-3.5 shrink-0" />
+                <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span className="font-semibold"># {cve.id}</span>
+                  <span className="font-normal text-muted-foreground/50">::</span>
+                  <span className="font-normal text-foreground">{cve.product}</span>
+                  <span className="font-normal text-muted-foreground/60">{cve.date}</span>
+                  <span
+                    className={`rounded border px-1.5 py-px text-[10px] font-normal tracking-wide ${SEVERITY_COLOR[cve.severity]}`}
                   >
-                    <ChevronDown
-                      className={`mt-0.5 size-3.5 shrink-0 transition-transform ${isOpen ? "rotate-0" : "-rotate-90"}`}
-                    />
-                    <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                      <span className="font-semibold"># {cve.id}</span>
-                      <span className="font-normal text-muted-foreground/50">::</span>
-                      <span className="font-normal text-foreground">{cve.product}</span>
-                      <span className="font-normal text-muted-foreground/60">{cve.date}</span>
-                      <span
-                        className={`rounded border px-1.5 py-px text-[10px] font-normal tracking-wide ${SEVERITY_COLOR[cve.severity]}`}
-                      >
-                        {cve.severity} · {cve.cvss}
-                      </span>
-                    </span>
-                  </button>
-                  {isOpen && (
-                    <div className="ml-5 mb-3 mt-2 rounded border border-border/60 bg-muted/5 p-4">
-                      <div className="mb-3 flex items-start gap-3">
-                        <Image
-                          src={cve.productLogo}
-                          alt={`${cve.product} logo`}
-                          width={28}
-                          height={28}
-                          className="mt-0.5 shrink-0"
-                        />
-                        <div className="min-w-0 flex-1">
-                          <p className="font-semibold text-foreground">{cve.id}</p>
-                          <p className="mt-0.5 text-muted-foreground">{cve.title}</p>
-                        </div>
-                        <a
-                          href={cve.productRepo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex shrink-0 items-center gap-1 rounded border border-border/50 px-2 py-1 text-[10px] text-muted-foreground transition-colors hover:text-primary"
-                        >
-                          <Star className="size-3 fill-current text-amber-400" />
-                          {formatStars(cve.productStars)}
-                        </a>
-                      </div>
-
-                      <div className="mb-3 grid gap-1.5 text-muted-foreground sm:grid-cols-2">
-                        <p>
-                          <span className="text-muted-foreground/60">product</span>
-                          {" :: "}
-                          <span className="text-foreground">{cve.product}</span>
-                        </p>
-                        <p>
-                          <span className="text-muted-foreground/60">affected</span>
-                          {" :: "}
-                          <span className="text-foreground">{cve.affected}</span>
-                        </p>
-                        <p>
-                          <span className="text-muted-foreground/60">cwe</span>
-                          {" :: "}
-                          <span className="text-foreground">{cve.cwe}</span>
-                        </p>
-                        <p>
-                          <span className="text-muted-foreground/60">cvss</span>
-                          {" :: "}
-                          <span className="text-foreground">
-                            {cve.cvss} ({cve.severity})
-                          </span>
-                        </p>
-                      </div>
-
-                      <p className="leading-6 text-foreground/85">
-                        {lang === "fr" ? cve.description : cve.descriptionEn}
-                      </p>
-
-                      <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-border/40 pt-3">
-                        <a
-                          href={cve.advisoryUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-primary/70 transition-colors hover:text-primary"
-                        >
-                          VulnCheck advisory
-                          <ArrowUpRight className="size-3" />
-                        </a>
-                        {cve.references.map((ref) => (
-                          <a
-                            key={ref.href}
-                            href={ref.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-muted-foreground/70 transition-colors hover:text-primary"
-                          >
-                            {ref.label}
-                            <ArrowUpRight className="size-3" />
-                          </a>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+                    {cve.severity} · {cve.cvss}
+                  </span>
+                </span>
+              </a>
+            ))}
           </div>
+          <p className="mt-4 leading-6 text-muted-foreground">
+            {lang === "fr" ? "# détails, chronologie et write-ups sur " : "# details, timeline and write-ups on "}
+            <a href={lang === "fr" ? `${lornaUrl}/fr/` : `${lornaUrl}/`} className="text-primary underline underline-offset-2">
+              Lorna Research
+            </a>
+          </p>
           <p className="mt-4 animate-pulse text-primary/50">█</p>
         </TerminalBlock>
 

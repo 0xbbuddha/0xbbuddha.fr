@@ -60,6 +60,8 @@ const fr = {
     description:
       "Des billets plus longs pour raconter l'implémentation, les compromis et les angles de design derrière les outils.",
     topics: "Topics récurrents",
+    lornaBefore: "Ici, je parle surtout de mes outils. Ma recherche en vulnérabilités (sudo, Netdata, noyau Linux, Bluetooth) et mes CVE sont publiées sur ",
+    lornaAfter: ".",
   },
   portfolio: {
     eyebrow: "Portfolio",
@@ -171,6 +173,8 @@ const en = {
     description:
       "Longer posts to cover implementation details, trade-offs and design decisions behind the tools.",
     topics: "Recurring topics",
+    lornaBefore: "This blog is mostly about my tools. My vulnerability research (sudo, Netdata, the Linux kernel, Bluetooth) and my CVEs are published on ",
+    lornaAfter: ".",
   },
   portfolio: {
     eyebrow: "Portfolio",

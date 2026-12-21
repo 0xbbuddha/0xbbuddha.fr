@@ -331,6 +331,11 @@ export const skillCategories: SkillCategory[] = [
   },
 ];
 
+// Research write-ups and CVE pages live on Lorna Research; this site links there instead of copying them.
+export const lornaUrl = "https://lornaresearch.github.io";
+export const lornaCveUrl = (id: string, lang: string) =>
+  `${lornaUrl}${lang === "fr" ? "/fr" : ""}/publications/${id.toLowerCase()}/`;
+
 export const cves: CveEntry[] = [
   {
     id: "CVE-2026-155918",
@@ -451,56 +456,6 @@ export const cves: CveEntry[] = [
 ];
 
 export const articles: ArticleEntry[] = [
-  {
-    slug: "sudo-sssd-cve-2026-155918",
-    title: "CVE-2026-155918: freeze sudo, lose the rules",
-    category: "Vulnerability Research",
-    tags: ["sudo", "SSSD", "LDAP", "cgroups", "LPE"],
-    date: "2026-12-18",
-    excerpt:
-      "sudo fetches the site's Defaults and your rules from SSSD in two requests, and quietly ignored a failed first one. Freeze your own sudo with the cgroup freezer for 90 seconds and a rule meant to run as bob runs as root.",
-    focus: "Local privilege escalation",
-  },
-  {
-    slug: "sudo-intercept-double-free",
-    title: "CVE-2026-155025: freed twice in sudo's intercept mode",
-    category: "Vulnerability Research",
-    tags: ["sudo", "intercept", "C", "CVE", "double free"],
-    date: "2026-12-16",
-    excerpt:
-      "Two pointers to one closure, a command that hangs up too early, and sudo's root front end reads freed memory and frees it a second time. How a 2023 memory-leak fix turned into a use-after-free.",
-    focus: "Memory safety",
-  },
-  {
-    slug: "sudo-logsrvd-cve-2026-149763",
-    title: "CVE-2026-149763: when sudo_logsrvd loses its memory",
-    category: "Vulnerability Research",
-    tags: ["sudo", "sudo_logsrvd", "C", "CVE", "DoS"],
-    date: "2026-12-14",
-    excerpt:
-      "A session restart that leaves an empty record, a new_logline() that returns true without writing anything, and sudo's audit server goes down in two connections, no authentication needed. From the code to the fix.",
-    focus: "Network DoS",
-  },
-  {
-    slug: "marshall-ble-re",
-    title: "Reverse engineering du protocole BLE Marshall",
-    category: "Reverse Engineering",
-    tags: ["BLE", "GATT", "Go", "Wails", "BlueZ"],
-    date: "2026-06-07",
-    excerpt:
-      "De l'APK Android a une appli Linux fonctionnelle : decompilation Kotlin, authentification BLE Just Works, encodage EQ en 3 octets, et gestion multi-appareils par detection de caracteristiques.",
-    focus: "Protocol RE",
-  },
-  {
-    slug: "dirty-frag-pagecache",
-    title: "Dirty Frag : quand le noyau Linux ecrit dans ses propres fichiers",
-    category: "Kernel Security",
-    tags: ["Linux", "LPE", "Kernel", "XFRM", "RxRPC", "CVE"],
-    date: "2026-06-01",
-    excerpt:
-      "Quatre CVE 2026, quatre chemins differents, un seul primitif : splice() + dechiffrement en place = ecriture arbitraire dans le page cache de n'importe quel fichier lisible. Analyse de la famille dirty frag.",
-    focus: "Kernel LPE",
-  },
   {
     slug: "aphrodite",
     title: "J'ai codé mon propre agent Mythic en Nim",
