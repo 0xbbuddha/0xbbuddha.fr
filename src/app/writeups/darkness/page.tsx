@@ -54,6 +54,7 @@ export default function WriteupDarknessPage() {
           { label: "OS", value: "Windows" },
           { label: "Date", value: "2026-12-23" },
         ]}
+        logo={{ src: "/htb-darkness.png", alt: "Darkness HTB machine avatar" }}
       />
 
       <SpoilerWrapper
