@@ -490,6 +490,19 @@ export const articles: ArticleEntry[] = [
 
 export const writeups: WriteupEntry[] = [
   {
+    slug: "darkness",
+    title: "Darkness",
+    type: "htb",
+    platform: "HackTheBox",
+    difficulty: "Easy",
+    os: "Windows",
+    date: "2026-12-23",
+    excerpt:
+      "An anonymous LDAP DNS dump reveals devops-portal.darkness.htb, a TeamCity 2026.1.2 vulnerable to CVE-2026-63077 (unauthenticated agent registration + XStream deserialization) for a shell as svc_teamcity. A build config leaks l.dustiness's deploy credentials in cleartext (WinRM, user). SeMachineAccountPrivilege plus the Machine template on AD CS make Certighost (CVE-2026-54121) work: a certificate for DC01$, PKINIT for its NT hash, then DCSync and pass-the-hash as Administrator.",
+    focus: "TeamCity RCE / cleartext build creds / Certighost",
+    spoiler: true,
+  },
+  {
     slug: "failstation",
     title: "FailStation",
     type: "htb",
